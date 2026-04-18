@@ -1,0 +1,40 @@
+# virtualenv (uvijek ponovo: python -m venv venv)
+venv/
+.venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Netwatch runtime (lokalno / server)
+netwatch.db
+netwatch.db-wal
+netwatch.db-shm
+*.db-journal
+netwatch.log
+netwatch.log.*
+
+# tajne (SMTP lozinke itd. ako ikad staviš u datoteku)
+.env
+.env.*
+!.env.example
+
+# alati / IDE
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# pakiranje / test
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/

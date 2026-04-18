@@ -1,0 +1,9 @@
+# Netwatch — Python 3.10+
+# The monitoring agent (main.py) uses only the standard library.
+# Install this file on the server if you run the API and/or Streamlit dashboard.
+
+fastapi>=0.109.0,<1
+uvicorn[standard]>=0.27.0,<1
+streamlit>=1.33.0,<2
+pandas>=2.0.0,<3
+matplotlib>=3.8.0,<4

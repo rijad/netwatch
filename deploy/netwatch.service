@@ -1,0 +1,24 @@
+[Unit]
+Description=Netwatch network connectivity monitor
+Documentation=file:///opt/netwatch/README.md
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=netwatch
+Group=netwatch
+WorkingDirectory=/opt/netwatch
+Environment=PYTHONUNBUFFERED=1
+# Optional variables: NETWATCH_DB, NETWATCH_LOG, NETWATCH_INTERVAL, etc.
+EnvironmentFile=-/etc/default/netwatch
+ExecStart=/opt/netwatch/venv/bin/python3 /opt/netwatch/main.py
+Restart=always
+RestartSec=5
+
+# Hardening (adjust if you add writable paths outside /opt/netwatch)
+NoNewPrivileges=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target
